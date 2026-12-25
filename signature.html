@@ -1,0 +1,616 @@
+<!doctype html><html lang="ko"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found]){display:none!important}</style><style>@font-face{font-family:"Luy Pen";src:url("fonts/NanumPenScript-Regular.ttf") format("truetype");font-display:swap}@font-face{font-family:"Luy Brush";src:url("fonts/NanumBrushScript-Regular.ttf") format("truetype");font-display:swap}.home-link{display:inline-block;color:var(--brass);font-size:16px;margin-bottom:24px;text-underline-offset:4px}.preview-note{font-size:14px}.label{font-size:14px}.chip .sub{font-size:12px}.stage-tag{font-size:12px}.sig{font-synthesis:none}.preview-stage{overflow-wrap:anywhere}button:focus-visible{outline:2px solid var(--brass);outline-offset:3px}</style><style>.mode-switch{display:flex;gap:8px;margin:0 0 24px}.mode-switch button{font:inherit;font-size:18px;padding:12px 26px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);border-radius:8px;cursor:pointer}.mode-switch button[aria-selected="true"]{background:var(--ink);color:var(--surface)}.calli-settings{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}.calli-settings label{font-size:14px;color:var(--ink-soft)}.calli-settings select{display:block;width:100%;margin-top:8px;padding:10px 8px;background:var(--paper);color:var(--ink);border:1px solid var(--line-strong);font:inherit;border-radius:6px}textarea.name-input{resize:vertical;min-height:120px}#sig{white-space:pre-wrap}.preview-stage{min-height:270px}.calli-settings select:focus-visible,.mode-switch button:focus-visible{outline:2px solid var(--brass);outline-offset:3px}@media(max-width:500px){.calli-settings{grid-template-columns:1fr}.mode-switch button{font-size:16px;padding:11px 20px}}</style><style>.finished-example{display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:center;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--surface);margin-bottom:30px}.example-art{background:white;height:260px;padding:18px}.example-art img{width:100%;height:100%;object-fit:contain}.example-copy{padding:24px 24px 24px 0}.example-copy h2{font-size:27px;line-height:1.4;margin:12px 0}.example-copy p{font-size:16px;color:var(--ink-soft);margin:0 0 16px}.example-copy .example-note{font-size:14px;margin:12px 0 0}@media(max-width:650px){.finished-example{grid-template-columns:1fr;gap:0}.example-art{height:230px}.example-copy{padding:24px}}</style><style>.line-size-controls{margin-top:22px;border-top:1px solid var(--line);padding-top:18px}.size-heading{display:flex;justify-content:space-between;gap:12px;align-items:center;font-size:16px}.size-heading button{background:transparent;color:var(--ink-soft);border:1px solid var(--line-strong);padding:7px 10px;font:inherit;font-size:14px;cursor:pointer;border-radius:6px}.line-size-row{display:grid;grid-template-columns:1fr 60px;gap:7px 12px;margin-top:16px}.line-size-row label{grid-column:1/-1;font-size:14px;overflow-wrap:anywhere}.line-size-row input{width:100%;accent-color:var(--brass)}.line-size-row output{text-align:right;font-size:14px}.line-size-controls p{font-size:14px;color:var(--ink-soft);margin-bottom:0}.calli-preview-line{display:block;line-height:1.3;overflow-wrap:anywhere}#sig{width:100%}.preview-stage{padding-top:46px}input[type=range]:focus-visible{outline:2px solid var(--brass);outline-offset:4px}</style><link rel="stylesheet" href="free-layout.css?v=2"><!-- Google Analytics: administrator-only reporting -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-2KC8H2GQQ5"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-2KC8H2GQQ5', {
+    allow_google_signals: false,
+    allow_ad_personalization_signals: false
+  });
+</script>
+<style>.wrap{padding-top:24px}.workshop-links{display:flex;flex-direction:column;align-items:flex-start;gap:5px;margin-bottom:16px}.workshop-links .home-link{margin:0;font-size:15px}.creator-link{font-size:13px;color:var(--ink-soft);text-decoration:none}.creator-link:hover{color:var(--brass)}.creator-link:focus-visible{outline:2px solid var(--brass);outline-offset:4px}header.mast{padding-bottom:16px;margin-bottom:14px;align-items:center;gap:12px}header.mast h1{font-size:clamp(24px,3vw,32px);line-height:1.2}.tagline{font-size:14px;margin:6px 0 0}.example-gallery{border:1px solid var(--line);border-radius:8px;background:var(--surface);margin-bottom:16px}.example-gallery summary{cursor:pointer;padding:11px 14px;font-size:14px;color:var(--ink)}.example-gallery summary span{font-size:12px;color:var(--ink-soft);margin-left:10px}.example-gallery summary:focus-visible{outline:2px solid var(--brass);outline-offset:3px}.example-gallery-body{padding:14px}.example-gallery .finished-example{margin-bottom:14px}.example-gallery .finished-example:last-child{margin-bottom:0}.example-gallery .example-art{height:230px!important}.mode-switch{margin-bottom:18px}@media(max-width:500px){.wrap{padding-top:18px}.workshop-links{margin-bottom:12px}.example-gallery .example-art{height:200px!important}}</style></head><body>
+<title>글씨 프롬프트 공방 — 루이네공방</title>
+<meta name="description" content="이름만 넣으면 손글씨 서명(오토그래프)용 이미지 생성 프롬프트가 완성되는 도구">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=Spline+Sans:wght@400;500;600;700&family=Great+Vibes&family=Allura&family=Pinyon+Script&family=Dancing+Script:wght@600;700&family=Rock+Salt&family=Permanent+Marker&display=swap">
+
+<style>
+  :root{
+    --paper:#F4EFE3;
+    --surface:#FCFAF3;
+    --surface-2:#F0E9D8;
+    --ink:#182338;
+    --ink-soft:#525C70;
+    --ink-faint:#8A8676;
+    --line:#DED4BF;
+    --line-strong:#C9BB9E;
+    --brass:#9C742E;
+    --brass-bright:#B98C3E;
+    --brass-wash:#EDE2C7;
+    --shadow:22 30 48;
+    --radius:14px;
+    color-scheme:light;
+  }
+  :root:not([data-theme="light"]){
+    @media (prefers-color-scheme: dark){
+      --paper:#0F131C;
+      --surface:#171C28;
+      --surface-2:#1E2432;
+      --ink:#ECE5D4;
+      --ink-soft:#A7AEBD;
+      --ink-faint:#6E7688;
+      --line:#2A3242;
+      --line-strong:#3A4457;
+      --brass:#CBA25C;
+      --brass-bright:#DBB672;
+      --brass-wash:#241F16;
+      --shadow:0 0 0;
+      color-scheme:dark;
+    }
+  }
+  :root[data-theme="dark"]{
+    --paper:#0F131C;
+    --surface:#171C28;
+    --surface-2:#1E2432;
+    --ink:#ECE5D4;
+    --ink-soft:#A7AEBD;
+    --ink-faint:#6E7688;
+    --line:#2A3242;
+    --line-strong:#3A4457;
+    --brass:#CBA25C;
+    --brass-bright:#DBB672;
+    --brass-wash:#241F16;
+    --shadow:0 0 0;
+    color-scheme:dark;
+  }
+
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Spline Sans",system-ui,-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1140px;margin:0 auto;padding:clamp(20px,4vw,52px) clamp(16px,4vw,40px) 72px;}
+
+  /* ---------- Masthead ---------- */
+  header.mast{
+    display:flex;align-items:flex-end;justify-content:space-between;
+    gap:20px;flex-wrap:wrap;
+    border-bottom:1px solid var(--line);
+    padding-bottom:22px;margin-bottom:30px;
+  }
+  .brandline{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;}
+  .eyebrow{
+    font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--brass);font-weight:600;
+  }
+  h1{
+    font-family:"Fraunces",Georgia,serif;
+    font-weight:600;font-optical-sizing:auto;
+    font-size:clamp(2rem,4.6vw,3.1rem);
+    line-height:1.02;margin:.1em 0 0;letter-spacing:-.01em;
+    text-wrap:balance;
+  }
+  h1 em{font-style:italic;color:var(--brass);}
+  .tagline{color:var(--ink-soft);font-size:.98rem;max-width:46ch;margin-top:10px;}
+  .theme-btn{
+    border:1px solid var(--line-strong);background:var(--surface);
+    color:var(--ink-soft);border-radius:999px;padding:8px 15px;
+    font:inherit;font-size:.82rem;cursor:pointer;white-space:nowrap;
+    display:inline-flex;align-items:center;gap:7px;transition:.18s;
+  }
+  .theme-btn:hover{color:var(--ink);border-color:var(--brass);}
+
+  /* ---------- Layout ---------- */
+  .studio{display:grid;grid-template-columns:1fr 1.02fr;gap:26px;align-items:start;}
+  @media(max-width:860px){.studio{grid-template-columns:1fr;gap:20px;}}
+
+  .panel{
+    background:var(--surface);border:1px solid var(--line);
+    border-radius:var(--radius);padding:22px 22px 24px;
+  }
+  .panel + .panel{margin-top:22px;}
+  .field{margin-bottom:22px;}
+  .field:last-child{margin-bottom:0;}
+  .label{
+    display:flex;align-items:center;gap:9px;
+    font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;
+    color:var(--ink-soft);font-weight:600;margin-bottom:11px;
+  }
+  .label .num{
+    font-family:"Fraunces",serif;font-style:italic;font-weight:600;
+    color:var(--brass);font-size:.95rem;letter-spacing:0;text-transform:none;
+  }
+
+  /* name input */
+  .name-input{
+    width:100%;border:1px solid var(--line-strong);
+    background:var(--paper);color:var(--ink);
+    border-radius:10px;padding:14px 16px;font:inherit;font-size:1.05rem;
+    transition:.18s;
+  }
+  .name-input:focus{outline:none;border-color:var(--brass);box-shadow:0 0 0 3px var(--brass-wash);}
+  .name-input::placeholder{color:var(--ink-faint);}
+
+  /* chip groups */
+  .chips{display:flex;flex-wrap:wrap;gap:8px;}
+  .chip{
+    border:1px solid var(--line-strong);background:var(--surface-2);
+    color:var(--ink-soft);border-radius:999px;
+    padding:8px 14px;font:inherit;font-size:.86rem;cursor:pointer;
+    transition:.15s;display:inline-flex;flex-direction:column;line-height:1.25;
+  }
+  .chip .sub{font-size:.68rem;color:var(--ink-faint);letter-spacing:.02em;}
+  .chip:hover{border-color:var(--brass);color:var(--ink);}
+  .chip[aria-pressed="true"]{
+    background:var(--ink);color:var(--surface);border-color:var(--ink);
+  }
+  .chip[aria-pressed="true"] .sub{color:var(--surface-2);opacity:.75;}
+  :root[data-theme="dark"] .chip[aria-pressed="true"],
+  :root:not([data-theme="light"]) .chip[aria-pressed="true"]{
+    background:var(--brass);border-color:var(--brass);color:#141821;
+  }
+
+  .swatchrow{display:flex;flex-wrap:wrap;gap:9px;}
+  .swatch{
+    border:1px solid var(--line-strong);background:var(--surface-2);
+    border-radius:10px;padding:7px 12px 7px 9px;cursor:pointer;
+    display:inline-flex;align-items:center;gap:8px;font:inherit;font-size:.84rem;
+    color:var(--ink-soft);transition:.15s;
+  }
+  .swatch:hover{border-color:var(--brass);color:var(--ink);}
+  .swatch[aria-pressed="true"]{border-color:var(--ink);color:var(--ink);background:var(--surface);}
+  .dot{width:15px;height:15px;border-radius:50%;border:1px solid rgba(0,0,0,.18);flex:none;}
+
+  /* ---------- Preview ---------- */
+  .preview-card{
+    background:var(--surface);border:1px solid var(--line);
+    border-radius:var(--radius);overflow:hidden;
+  }
+  .preview-stage{
+    position:relative;min-height:220px;
+    display:flex;align-items:center;justify-content:center;
+    padding:34px 26px;
+    background:
+      linear-gradient(0deg,var(--stage-bg,#fff),var(--stage-bg,#fff));
+    transition:background .25s;
+  }
+  .preview-stage.paper-tex{
+    background-image:
+      radial-gradient(circle at 20% 20%, rgba(0,0,0,.03) 0, transparent 55%),
+      repeating-linear-gradient(0deg, rgba(0,0,0,.015) 0 2px, transparent 2px 26px);
+  }
+  .sig{
+    font-size:clamp(2.6rem,9vw,4.6rem);
+    line-height:1.15;text-align:center;
+    color:var(--sig-ink,#182338);
+    word-break:break-word;max-width:100%;
+    transition:color .25s;
+  }
+  .sig.placeholder{color:#b9b09a;font-size:clamp(1.4rem,4vw,1.9rem);font-family:"Spline Sans",sans-serif;}
+  .stage-tag{
+    position:absolute;top:12px;left:14px;
+    font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;
+    color:var(--ink-faint);font-weight:600;
+  }
+  .preview-note{
+    padding:12px 18px;font-size:.76rem;color:var(--ink-faint);
+    border-top:1px solid var(--line);background:var(--surface-2);
+    display:flex;align-items:center;gap:8px;
+  }
+
+  /* ---------- Prompt output ---------- */
+  .out-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px;flex-wrap:wrap;}
+  .out-title{font-family:"Fraunces",serif;font-weight:600;font-size:1.15rem;}
+  .tabs{display:inline-flex;border:1px solid var(--line-strong);border-radius:999px;padding:3px;background:var(--surface-2);}
+  .tab{
+    border:none;background:transparent;color:var(--ink-soft);
+    font:inherit;font-size:.82rem;font-weight:500;padding:6px 15px;border-radius:999px;cursor:pointer;transition:.15s;
+  }
+  .tab[aria-selected="true"]{background:var(--ink);color:var(--surface);}
+  :root[data-theme="dark"] .tab[aria-selected="true"],
+  :root:not([data-theme="light"]) .tab[aria-selected="true"]{background:var(--brass);color:#141821;}
+
+  .prompt-box{
+    background:var(--paper);border:1px solid var(--line-strong);
+    border-radius:10px;padding:16px 17px;
+    font-family:"Spline Sans",monospace;font-size:.9rem;line-height:1.62;
+    color:var(--ink);white-space:pre-wrap;word-break:break-word;
+    min-height:96px;
+  }
+  .actions{display:flex;gap:10px;margin-top:14px;flex-wrap:wrap;}
+  .btn{
+    border:1px solid var(--ink);background:var(--ink);color:var(--surface);
+    font:inherit;font-weight:600;font-size:.9rem;padding:11px 20px;border-radius:10px;
+    cursor:pointer;transition:.16s;display:inline-flex;align-items:center;gap:8px;
+  }
+  .btn:hover{background:var(--brass);border-color:var(--brass);color:#141821;}
+  .btn.ghost{background:transparent;color:var(--ink-soft);border-color:var(--line-strong);}
+  .btn.ghost:hover{color:var(--ink);border-color:var(--brass);background:transparent;}
+  .btn.copied{background:var(--brass);border-color:var(--brass);color:#141821;}
+
+  /* tips accordion */
+  .tips{margin-top:22px;border-top:1px solid var(--line);padding-top:18px;}
+  .tips h3{font-size:.74rem;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft);margin:0 0 12px;font-weight:600;}
+  details{border:1px solid var(--line);border-radius:10px;background:var(--surface-2);margin-bottom:8px;overflow:hidden;}
+  details summary{
+    cursor:pointer;padding:11px 15px;font-weight:500;font-size:.9rem;
+    list-style:none;display:flex;align-items:center;gap:9px;color:var(--ink);
+  }
+  details summary::-webkit-details-marker{display:none}
+  details summary .g-dot{width:8px;height:8px;border-radius:50%;background:var(--brass);flex:none;}
+  details[open] summary{border-bottom:1px solid var(--line);}
+  details .body{padding:12px 15px 15px;font-size:.86rem;color:var(--ink-soft);line-height:1.6;}
+  details .body code{background:var(--paper);padding:1px 6px;border-radius:5px;font-size:.82rem;color:var(--brass);border:1px solid var(--line);}
+
+  footer{margin-top:40px;text-align:center;color:var(--ink-faint);font-size:.8rem;line-height:1.7;}
+  footer .rule{width:44px;height:1px;background:var(--line-strong);margin:0 auto 16px;}
+
+  .toast{
+    position:fixed;bottom:26px;left:50%;transform:translateX(-50%) translateY(20px);
+    background:var(--ink);color:var(--surface);padding:11px 20px;border-radius:999px;
+    font-size:.86rem;font-weight:500;opacity:0;pointer-events:none;transition:.28s;z-index:50;
+    box-shadow:0 8px 24px rgba(var(--shadow),.28);
+  }
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0);}
+
+  @media (prefers-reduced-motion: reduce){*{transition:none!important;}}
+</style>
+
+<div class="wrap"><div class="workshop-links"><a class="home-link" href="./#tools">루이네공방</a><a class="creator-link" href="https://x.com/prettybat" target="_blank" rel="noopener noreferrer">세상거꾸로보기 · X ↗</a></div>
+  <header class="mast">
+    <div class="brandline" style="flex-direction:column;align-items:flex-start;gap:0;">
+      
+      <h1>글씨 프롬프트 <em>공방</em></h1>
+      <p class="tagline">문구를 넣고, 나만의 글씨를 구성해 보세요.</p>
+    </div>
+    <button class="theme-btn" id="themeBtn" aria-label="테마 전환">
+      <span id="themeIcon">◐</span><span id="themeLabel">테마</span>
+    </button>
+  </header>
+
+  <details class="example-gallery"><summary>완성 예시 보기 <span>캘리그래피 2점</span></summary><div class="example-gallery-body"><section class="finished-example" aria-labelledby="today-heading"><div class="example-art" style="height:360px"><img src="today-calligraphy.png" alt="오늘을 붉게 강조하고 다섯 줄로 구성한 캘리그래피: 내가 헛되이 보낸 오늘 하루는 어제 죽은자가 그토록 그리던 내일이다"></div><div class="example-copy"><span class="eyebrow">CALLIGRAPHY IN COLOR</span><h2 id="today-heading">오늘, 한 글씨의 중심</h2><p>강조할 구절은 크게, 색은 한 곳에.<br>문구와 배치를 바꿔 나만의 글씨를 만들어 보세요.</p><button type="button" class="btn" id="loadTodayExample">이 배치로 시작하기</button><p class="example-note">AI 완성 예시입니다. 버튼을 누르면 편집용 배치를 불러옵니다.</p></div></section><section class="finished-example" aria-labelledby="example-heading"><div class="example-art"><img src="personal-mark.png" alt="세상, 거꾸로 보기 두 줄의 검정 캘리그래피 완성 예시"></div><div class="example-copy"><span class="eyebrow">MADE IN THE WORKSHOP</span><h2 id="example-heading">세상<br>거꾸로 보기</h2><p>붓펜의 강약과 두 줄의 리듬으로 만든<br>공방 주인의 AI 캘리그래피입니다.</p><button type="button" class="btn" id="loadExample">이 예시로 시작하기</button><p class="example-note">예시 이미지와 웹폰트 미리보기는 서로 다릅니다.</p></div></section></div></details><div class="mode-switch" role="tablist" aria-label="글씨 종류"><button type="button" role="tab" aria-selected="true" id="modeSignature">서명</button><button type="button" role="tab" aria-selected="false" id="modeCalligraphy">캘리그래피</button></div><div class="studio">
+    <!-- LEFT: controls -->
+    <section aria-label="설정">
+      <div class="panel">
+        <div class="field">
+          <label class="label" for="nameInput"><span class="num">1</span> 이름 / 표기</label>
+          <input class="name-input" id="nameInput" type="text" placeholder="예: 루이 / Louie / 김하준" autocomplete="off" maxlength="40">
+        </div>
+
+        <div class="field" id="calligraphyFields" hidden><label class="label" for="phraseInput">문구 · 줄바꿈을 그대로 입력하세요</label><textarea id="phraseInput" class="name-input" rows="3" maxlength="120">세상
+거꾸로 보기</textarea><div class="calli-settings"><label>글자 배치<select id="calliLayout"><option value="rhythm">자유로운 리듬</option><option value="center">가운데 정렬</option><option value="left">왼쪽 정렬</option></select></label><label>획의 질감<select id="calliTexture"><option value="brush">힘 있는 붓글씨</option><option value="dry">거친 먹 · 갈필</option><option value="lyrical">서정적인 붓글씨</option><option value="friendly">다정한 붓펜</option><option value="flowing">유려한 붓펜</option><option value="simple">담백한 손글씨</option><option value="pen">가는 펜의 흐름</option></select></label></div><div class="line-size-controls"><div class="size-heading"><span>줄별 글자 크기</span><button type="button" id="resetLineSizes">크기 초기화</button></div><div id="lineSizeRows"></div><p>100%를 기준으로 줄마다 크기를 조절합니다.</p></div></div><div class="field">
+          <div class="label"><span class="num">2</span> <span id="styleLabel">서명 스타일</span></div>
+          <div class="chips" id="styleChips" role="group" aria-label="스타일 선택"></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="field">
+          <div class="label"><span class="num">3</span> 잉크 색</div>
+          <div class="swatchrow" id="inkRow" role="group" aria-label="잉크 색"></div>
+        </div>
+        <div class="field">
+          <div class="label"><span class="num">4</span> 배경</div>
+          <div class="chips" id="bgChips" role="group" aria-label="배경"></div>
+        </div>
+        <div class="field" style="margin-bottom:0;">
+          <div class="label"><span class="num">5</span> 사용할 이미지 AI</div>
+          <div class="chips" id="genChips" role="group" aria-label="생성기"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT: preview + output -->
+    <section aria-label="미리보기와 프롬프트">
+      <div class="preview-card">
+        <div class="preview-stage" id="stage">
+          <span class="stage-tag">미리보기 · 서체 근사치</span>
+          <div class="sig placeholder" id="sig">여기에 이름을 입력하세요</div>
+        </div>
+        <div class="preview-note">✎ 실제 결과가 아니라 글씨 분위기와 줄 배치를 확인하는 웹폰트 미리보기입니다. 완성 이미지는 프롬프트를 복사해 이미지 AI에서 생성하세요.</div>
+      </div>
+
+      <div class="panel" style="margin-top:22px;">
+        <div class="out-head">
+          <span class="out-title">완성된 프롬프트</span>
+          <div class="tabs" role="tablist" aria-label="언어">
+            <button class="tab" id="tabEn" role="tab" aria-selected="true">English</button>
+            <button class="tab" id="tabKo" role="tab" aria-selected="false">한국어</button>
+          </div>
+        </div>
+        <div class="prompt-box" id="promptBox" aria-live="polite">이름을 입력하면 프롬프트가 생성됩니다.</div>
+        <div class="actions">
+          <button class="btn" id="copyBtn">📋 프롬프트 복사</button>
+          <button class="btn ghost" id="randomBtn">🎲 스타일 랜덤</button>
+        </div>
+
+        <div class="tips">
+          <h3>생성기별 팁</h3>
+          <details>
+            <summary><span class="g-dot"></span> Gemini · Nano Banana / Imagen</summary>
+            <div class="body">자연어 설명을 잘 따릅니다. <code>투명 배경 PNG</code>로 뽑고 싶으면 "on a plain white background"로 생성한 뒤 배경만 지우는 게 더 안정적일 때가 많아요. 글자가 뭉개지면 이름을 큰따옴표로 감싸고 "clearly legible"을 추가하세요.</div>
+          </details>
+          <details>
+            <summary><span class="g-dot"></span> ChatGPT 이미지</summary>
+            <div class="body">문장형 프롬프트에 강합니다. "no other text, no extra letters"를 꼭 유지해 이름 외 글자가 끼어드는 걸 막으세요. 한 번에 여러 변형을 원하면 "generate 3 variations"를 덧붙이면 됩니다.</div>
+          </details>
+          <details>
+            <summary><span class="g-dot"></span> Midjourney</summary>
+            <div class="body">가로로 긴 서명은 <code>--ar 3:1</code>, 사진 느낌을 빼려면 <code>--style raw</code>가 유용합니다. '사용할 이미지 AI'에서 Midjourney를 고르면 파라미터가 프롬프트 끝에 자동으로 붙어요.</div>
+          </details>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <div class="rule"></div>
+    같은 이름이라도 스타일·잉크·배경을 바꿔가며 여러 장 뽑아보세요. · 글씨 프롬프트 공방
+  </footer>
+</div>
+
+<div class="toast" id="toast">복사됐어요</div>
+
+<script src="calligraphy-styles.js"></script><script>
+(function(){
+  "use strict";
+
+  /* ---------- data ---------- */
+  var STYLES = [
+    { id:"elegant", ko:"우아한 필기체", sub:"Elegant cursive", font:"'Great Vibes', cursive",
+      en:"elegant flowing cursive signature with graceful connected letters, refined calligraphic flourish, delicate thin-to-thick stroke contrast",
+      kr:"우아하게 흐르는 필기체 서명, 부드럽게 이어지는 글자, 세련된 캘리그래피 장식, 가늘고 굵은 획의 섬세한 대비" },
+    { id:"celeb", ko:"연예인 오토그래프", sub:"Celebrity scrawl", font:"'Rock Salt', cursive",
+      en:"fast celebrity-style autograph, energetic loose scrawl, confident quick pen strokes, bold sweeping underline flourish, artistically abstract and semi-legible",
+      kr:"연예인 오토그래프 느낌, 빠르고 자유로운 필체, 자신감 있는 순간적인 획, 크게 쓸어내린 밑줄 장식, 예술적으로 반쯤 흘려 쓴 스타일" },
+    { id:"calli", ko:"캘리그래피", sub:"Brush calligraphy", font:"'Allura', cursive",
+      en:"formal brush calligraphy signature, expressive thick and thin brush strokes, artistic hand-lettering with dramatic weight variation",
+      kr:"정갈한 붓 캘리그래피 서명, 표현력 있는 굵고 가는 붓 획, 극적인 굵기 변화가 있는 예술적 손글씨" },
+    { id:"minimal", ko:"미니멀 모던", sub:"Minimal monoline", font:"'Dancing Script', cursive",
+      en:"minimal modern signature, clean simple monoline strokes, understated and elegant, restrained flourish, contemporary feel",
+      kr:"미니멀하고 모던한 서명, 깔끔한 균일 두께의 획, 절제되고 우아한 느낌, 과하지 않은 장식, 현대적인 감각" },
+    { id:"vintage", ko:"빈티지 만년필", sub:"Vintage fountain pen", font:"'Pinyon Script', cursive",
+      en:"vintage fountain pen signature, classic ornate loops and flourishes, old-fashioned formal handwriting, subtle ink bleed and nib texture",
+      kr:"빈티지 만년필 서명, 고전적이고 화려한 고리와 장식, 옛날식 격식 있는 손글씨, 은은한 잉크 번짐과 펜촉 질감" },
+    { id:"bold", ko:"볼드 마커", sub:"Bold marker", font:"'Permanent Marker', cursive",
+      en:"bold marker pen signature, thick confident strokes, strong graphic presence, sharpie-style hand lettering",
+      kr:"볼드한 마커펜 서명, 두껍고 자신감 있는 획, 강한 그래픽적 존재감, 매직펜 스타일 손글씨" }
+  ];
+
+  var INKS = [
+    { id:"black",  ko:"검정",     hex:"#181818", en:"jet black ink" },
+    { id:"blue",   ko:"블루블랙", hex:"#1B2A4A", en:"blue-black fountain pen ink" },
+    { id:"royal",  ko:"파랑",     hex:"#2350C8", en:"royal blue ink" },
+    { id:"gold",   ko:"금박",     hex:"#B98C3E", en:"metallic gold ink" },
+    { id:"white",  ko:"흰색",     hex:"#F2EFE6", en:"crisp white ink" },
+    { id:"crimson",ko:"버건디",   hex:"#7A2E39", en:"deep crimson ink" }
+  ];
+
+  var BGS = [
+    { id:"trans", ko:"투명 PNG",  sub:"Transparent", en:"on a fully transparent background, isolated PNG", stage:"#ffffff", tex:false },
+    { id:"white", ko:"흰 배경",   sub:"Clean white",  en:"on a clean plain white background", stage:"#ffffff", tex:false },
+    { id:"paper", ko:"종이 질감", sub:"Aged paper",   en:"on a subtly textured aged ivory paper background", stage:"#efe7d3", tex:true },
+    { id:"dark",  ko:"검정 배경", sub:"Black",        en:"on a solid black background", stage:"#141414", tex:false }
+  ];
+
+  var GENS = [
+    { id:"any",  ko:"공통",       sub:"Universal",  tail:"" },
+    { id:"gem",  ko:"Gemini",     sub:"Nano Banana",tail:"" },
+    { id:"dalle",ko:"ChatGPT",     sub:"이미지 생성",    tail:"" },
+    { id:"mj",   ko:"Midjourney", sub:"MJ v6",      tail:" --ar 3:1 --style raw --v 6" }
+  ];
+
+  var mode="signature", phrase="세상\n거꾸로 보기", layout="rhythm", texture="brush";
+  var lineSizes=[];
+  var state = { name:"", style:"elegant", ink:"blue", bg:"trans", gen:"any", lang:"en" };
+
+  /* ---------- storage ---------- */
+  try{ var saved = JSON.parse(localStorage.getItem("sigStudio")||"null"); if(saved){ Object.assign(state, saved); } }catch(e){}
+  function persist(){ try{ localStorage.setItem("sigStudio", JSON.stringify(state)); }catch(e){} }
+
+  /* ---------- helpers ---------- */
+  function $(id){ return document.getElementById(id); }
+  function find(arr,id){ for(var i=0;i<arr.length;i++){ if(arr[i].id===id) return arr[i]; } return arr[0]; }
+
+  /* ---------- build controls ---------- */
+  var styleChips = $("styleChips");
+  STYLES.forEach(function(s){
+    var b=document.createElement("button");
+    b.className="chip"; b.type="button"; b.dataset.id=s.id;
+    b.setAttribute("aria-pressed", state.style===s.id);
+    b.innerHTML='<span>'+s.ko+'</span><span class="sub">'+s.sub+'</span>';
+    b.onclick=function(){ state.style=s.id; syncPressed(styleChips,s.id); render(); };
+    styleChips.appendChild(b);
+  });
+
+  var inkRow=$("inkRow");
+  INKS.forEach(function(k){
+    var b=document.createElement("button");
+    b.className="swatch"; b.type="button"; b.dataset.id=k.id;
+    b.setAttribute("aria-pressed", state.ink===k.id);
+    b.innerHTML='<span class="dot" style="background:'+k.hex+'"></span>'+k.ko;
+    b.onclick=function(){ state.ink=k.id; syncPressed(inkRow,k.id); render(); };
+    inkRow.appendChild(b);
+  });
+
+  var bgChips=$("bgChips");
+  BGS.forEach(function(g){
+    var b=document.createElement("button");
+    b.className="chip"; b.type="button"; b.dataset.id=g.id;
+    b.setAttribute("aria-pressed", state.bg===g.id);
+    b.innerHTML='<span>'+g.ko+'</span><span class="sub">'+g.sub+'</span>';
+    b.onclick=function(){ state.bg=g.id; syncPressed(bgChips,g.id); render(); };
+    bgChips.appendChild(b);
+  });
+
+  var genChips=$("genChips");
+  GENS.forEach(function(g){
+    var b=document.createElement("button");
+    b.className="chip"; b.type="button"; b.dataset.id=g.id;
+    b.setAttribute("aria-pressed", state.gen===g.id);
+    b.innerHTML='<span>'+g.ko+'</span><span class="sub">'+g.sub+'</span>';
+    b.onclick=function(){ state.gen=g.id; syncPressed(genChips,g.id); render(); };
+    genChips.appendChild(b);
+  });
+
+  function syncPressed(container,id){
+    var kids=container.children;
+    for(var i=0;i<kids.length;i++){ kids[i].setAttribute("aria-pressed", kids[i].dataset.id===id); }
+  }
+
+  /* ---------- name ---------- */
+  var nameInput=$("nameInput");
+  nameInput.value=state.name;
+  nameInput.oninput=function(){ state.name=nameInput.value; render(); };
+
+  /* ---------- tabs ---------- */
+  $("tabEn").onclick=function(){ state.lang="en"; setLang(); };
+  $("tabKo").onclick=function(){ state.lang="ko"; setLang(); };
+  function setLang(){
+    $("tabEn").setAttribute("aria-selected", state.lang==="en");
+    $("tabKo").setAttribute("aria-selected", state.lang==="ko");
+    render();
+  }
+  $("tabEn").setAttribute("aria-selected", state.lang==="en");
+  $("tabKo").setAttribute("aria-selected", state.lang==="ko");
+
+  /* ---------- prompt builder ---------- */
+  function buildPrompt(lang){
+    var s=find(STYLES,state.style), k=find(INKS,state.ink), g=find(BGS,state.bg), gen=find(GENS,state.gen);
+    var nm=(mode==="calligraphy" ? phrase : (state.name||"")).trim();
+    if(!nm){ return lang==="ko" ? "위에 이름을 입력하면 프롬프트가 완성됩니다." : "Enter a name above to build the prompt."; }
+
+
+    if(mode==="calligraphy"){
+      var lines=nm.split(/\n/).map(function(v){return v.trim();}).filter(Boolean);
+      var proportions=phrase.split(/\n/).map(function(line,i){return 'line '+(i+1)+': '+(lineSizes[i]||100)+'% ('+JSON.stringify(line.trim())+')';}).join('; ');
+      var arrangement={rhythm:["글자 크기와 기울기를 달리하는 비대칭 구성, 첫 줄은 짧게 두고 다음 줄은 넓게 펼치는 자연스러운 리듬","asymmetric composition with varied character scale and slant, a compact first line and wider following lines with an organic rhythm"],center:["가운데 정렬, 안정적인 줄 간격과 여백","centered lines with balanced line spacing and whitespace"],left:["왼쪽 정렬, 자연스러운 줄 간격과 여백","left aligned lines with natural spacing and whitespace"]}[layout];
+      var chosenMedium=window.LUY_CALLIGRAPHY_STYLES.find(function(v){return v.id===texture;}); var medium={brush:["붓펜의 강약과 굵기 대비, 가는 연결획과 힘 있는 주획","expressive brush pen pressure, fine connecting strokes and confident thick main strokes"],dry:["먹의 농담과 갈필, 종이에 스친 붓의 자연스러운 흔적","dry brush ink with subtle density variation and natural broken stroke texture"],pen:["가는 펜의 유연한 흐름, 섬세한 획과 절제된 장식","fluid fine pen lettering, delicate strokes and restrained flourishes"]}[texture]; if(chosenMedium) medium=[chosenMedium.ko,chosenMedium.en];
+      if(lang==="ko") return '정확한 문구 '+JSON.stringify(nm)+'의 한국어 손글씨 캘리그래피. 줄 순서: '+lines.map(function(v,i){return (i+1)+'행 '+JSON.stringify(v);}).join(', ')+'. 줄별 글자 크기 비율(100% 기준): '+proportions+'. 입력한 띄어쓰기와 줄바꿈을 유지한다. '+medium[0]+'. '+arrangement[0]+'. '+s.kr+', '+k.en_ko()+', '+g.ko_desc()+'. 사람의 손으로 쓴 듯한 글자별 리듬, 선명한 가장자리, 충분한 여백, 고해상도. 문구를 바꾸거나 글자를 더하지 않는다. 인쇄 서체, 워터마크, 장식물 없음.'+(gen.tail||'');
+      return 'Handwritten Korean calligraphy of the exact text '+JSON.stringify(nm)+'. Relative lettering size by line (100% is baseline): '+proportions+'. Preserve spaces and line breaks. Lines in order: '+lines.map(function(v,i){return 'line '+(i+1)+': '+JSON.stringify(v);}).join('; ')+'. '+medium[1]+'. '+arrangement[1]+'. '+s.en+', '+k.en+', '+g.en+'. Organic hand-lettered rhythm, crisp edges, generous margins, high resolution. No substituted or additional characters, no typeset lettering, no watermark, no decorative objects.'+(gen.tail||'');
+    }
+
+    if(lang==="ko"){
+      var pk = '"'+nm+'"라는 이름의 손글씨 서명(오토그래프), '
+        + s.kr + ', ' + k.en_ko() + ', ' + g.ko_desc()
+        + ', 한 번에 이어 쓴 유려한 펜 획과 자연스러운 장식, 사실적인 잉크 질감, 가운데 정렬 구도, 고해상도, 선명하고 깔끔한 가장자리, 인쇄된 글자나 이름 외의 다른 글자·워터마크 없음.';
+      return pk + (gen.tail || "");
+    }
+    var p = 'Handwritten signature autograph of the name "'+nm+'", '
+      + s.en + ', ' + k.en + ', ' + g.en
+      + ', a single continuous fluid pen stroke with a natural flourish, realistic ink texture, centered composition, high resolution, crisp clean edges, no printed text, no extra letters, no watermark.';
+    return p + (gen.tail || "");
+  }
+  // korean helpers attached to objects
+  INKS.forEach(function(k){ k.en_ko=function(){ return {black:"검정 잉크",blue:"블루블랙 만년필 잉크",royal:"로열 블루 잉크",gold:"메탈릭 골드 잉크",white:"선명한 흰색 잉크",crimson:"딥 버건디 잉크"}[k.id]; }; });
+  BGS.forEach(function(g){ g.ko_desc=function(){ return {trans:"완전히 투명한 배경의 분리된 PNG",white:"깔끔한 순수 흰색 배경",paper:"은은한 질감의 오래된 아이보리 종이 배경",dark:"단색 검정 배경"}[g.id]; }; });
+
+  /* ---------- render ---------- */
+  function render(){
+    // preview
+    var s=find(STYLES,state.style), k=find(INKS,state.ink), g=find(BGS,state.bg);
+    var stage=$("stage"), sig=$("sig");
+    stage.style.setProperty("--stage-bg", g.stage);
+    stage.classList.toggle("paper-tex", g.tex);
+    var nm=(mode==="calligraphy" ? phrase : (state.name||"")).trim();
+    if(nm){
+      sig.classList.remove("placeholder");
+      sig.textContent=nm;
+      sig.style.fontFamily=s.font.replace(', cursive','') + ', ' + ((state.style==='calli'||state.style==='bold'||state.style==='celeb') ? '"Luy Brush"' : '"Luy Pen"') + ', sans-serif';
+      // white ink needs dark stage to be visible; force readable preview color
+      var previewInk = k.hex;
+      if(k.id==="white" && (g.id!=="dark")) previewInk="#c9c2b0";
+      sig.style.setProperty("--sig-ink", previewInk);
+    }else{
+      sig.classList.add("placeholder");
+      sig.textContent="여기에 이름을 입력하세요";
+      sig.style.fontFamily="'Spline Sans',sans-serif";
+    }
+    if(mode==="calligraphy") {sig.style.fontFamily='"'+((window.LUY_CALLIGRAPHY_STYLES.find(function(v){return v.id===texture;})||{}).font||"Luy Brush")+'",sans-serif';sig.style.whiteSpace="pre-wrap";sig.style.textAlign=layout==="left"?"left":"center";} else {sig.style.whiteSpace="normal";sig.style.textAlign="center";}
+    if(mode==="calligraphy" && nm){sig.textContent='';phrase.split(/\n/).forEach(function(line,i){var span=document.createElement('span');span.className='calli-preview-line';span.textContent=line||' ';span.style.fontSize=(lineSizes[i]||100)/100+'em';sig.appendChild(span);});}
+    // prompt
+    $("promptBox").textContent=buildPrompt(state.lang);
+    persist();
+  }
+
+  /* ---------- copy ---------- */
+  var toast=$("toast"); var tTimer;
+  function showToast(msg){ toast.textContent=msg; toast.classList.add("show"); clearTimeout(tTimer); tTimer=setTimeout(function(){toast.classList.remove("show");},1600); }
+  $("copyBtn").onclick=function(){
+    var txt=buildPrompt(state.lang);
+    var nm=(mode==="calligraphy" ? phrase : (state.name||"")).trim();
+    if(!nm){ showToast("먼저 이름을 입력하세요"); return; }
+    var btn=this;
+    function done(){ btn.classList.add("copied"); btn.textContent="✓ 복사됨"; showToast("클립보드에 복사됐어요"); setTimeout(function(){ btn.classList.remove("copied"); btn.textContent="📋 프롬프트 복사"; },1600); }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(txt).then(done).catch(fallback);
+    } else { fallback(); }
+    function fallback(){
+      try{ var ta=document.createElement("textarea"); ta.value=txt; ta.style.position="fixed"; ta.style.opacity="0"; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); document.body.removeChild(ta); done(); }
+      catch(e){ showToast("복사 실패 — 직접 선택해 주세요"); }
+    }
+  };
+
+  /* ---------- random ---------- */
+  $("randomBtn").onclick=function(){
+    state.style=STYLES[Math.floor(Math.random()*STYLES.length)].id;
+    state.ink=INKS[Math.floor(Math.random()*INKS.length)].id;
+    syncPressed(styleChips,state.style); syncPressed(inkRow,state.ink);
+    render();
+  };
+
+  /* ---------- theme ---------- */
+  var root=document.documentElement, themeBtn=$("themeBtn");
+  var themePref=null; try{ themePref=localStorage.getItem("sigTheme"); }catch(e){}
+  if(themePref){ root.setAttribute("data-theme",themePref); }
+  function updThemeLabel(){
+    var t=root.getAttribute("data-theme");
+    var mq=window.matchMedia("(prefers-color-scheme: dark)").matches;
+    var dark = t==="dark" || (!t && mq);
+    $("themeIcon").textContent = dark ? "☾" : "☀";
+    $("themeLabel").textContent = dark ? "다크" : "라이트";
+  }
+  themeBtn.onclick=function(){
+    var cur=root.getAttribute("data-theme");
+    var mq=window.matchMedia("(prefers-color-scheme: dark)").matches;
+    var dark = cur==="dark" || (!cur && mq);
+    var next = dark ? "light" : "dark";
+    root.setAttribute("data-theme",next);
+    try{ localStorage.setItem("sigTheme",next); }catch(e){}
+    updThemeLabel();
+  };
+  updThemeLabel();
+
+
+  function setMode(next){mode=next;syncLineSizes();$("modeSignature").setAttribute("aria-selected",mode==="signature");$("modeCalligraphy").setAttribute("aria-selected",mode==="calligraphy");nameInput.closest('.field').hidden=mode==="calligraphy";$("calligraphyFields").hidden=mode!=="calligraphy";$("styleLabel").textContent=mode==="calligraphy"?"文字の雰囲気":"서명 스타일";$("styleLabel").textContent=mode==="calligraphy"?"글씨 분위기":"서명 스타일";if(mode==="calligraphy"){state.style="calli";syncPressed(styleChips,state.style);}render();}
+  $("modeSignature").onclick=function(){setMode("signature");};$("modeCalligraphy").onclick=function(){setMode("calligraphy");};
+  $("phraseInput").oninput=function(){phrase=this.value;syncLineSizes();render();};$("calliLayout").onchange=function(){layout=this.value;render();};$("calliTexture").onchange=function(){texture=this.value;render();};
+  $("loadExample").onclick=function(){phrase="세상\n거꾸로 보기";layout="rhythm";texture="brush";state.ink="black";state.bg="trans";state.gen="any";$("phraseInput").value=phrase;$("calliLayout").value=layout;$("calliTexture").value=texture;syncPressed(inkRow,state.ink);syncPressed(bgChips,state.bg);syncPressed(genChips,state.gen);setMode("calligraphy");$("phraseInput").focus();$("calligraphyFields").scrollIntoView({block:"center",behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});};
+
+  function syncLineSizes(){
+    var lines=phrase.split(/\n/);lineSizes.length=lines.length;
+    var container=$("lineSizeRows");container.textContent='';
+    lines.forEach(function(line,i){
+      lineSizes[i]=lineSizes[i]||100;
+      var row=document.createElement('div');row.className='line-size-row';
+      var label=document.createElement('label');label.htmlFor='line-size-'+i;label.textContent=(i+1)+'행 · '+(line.trim()||'빈 줄');
+      var input=document.createElement('input');input.id='line-size-'+i;input.type='range';input.min='50';input.max='180';input.step='5';input.value=lineSizes[i];
+      var output=document.createElement('output');output.htmlFor=input.id;output.textContent=lineSizes[i]+'%';
+      input.oninput=function(){lineSizes[i]=Number(this.value);output.textContent=this.value+'%';render();};
+      row.append(label,input,output);container.appendChild(row);
+    });
+  }
+  $("resetLineSizes").onclick=function(){lineSizes=[];syncLineSizes();render();};
+  syncLineSizes();
+  render();
+})();
+</script>
+
+<script src="free-layout.js?v=4"></script></body></html>
+
