@@ -160,11 +160,14 @@ works.forEach((work, i) => {
   const article = document.createElement('article');
   article.className = 'work-card';
   const image = document.createElement('img');
-  image.src = `works/${work.image}`;
+  const thumbnails = {"tiger-from-dark.jpg": "tiger-from-dark-thumb.webp", "woven-from-wings.png": "woven-from-wings-thumb.webp", "moon-wolf-cat-v2.png": "moon-wolf-cat-v2-thumb.webp", "cobalt-hanbok.png": "cobalt-hanbok-thumb.webp", "blue-stream.png": "blue-stream-thumb.webp", "lavender-cafe.png": "lavender-cafe-thumb.webp", "red-hairpin.png": "red-hairpin-thumb.webp", "jade-breeze.png": "jade-breeze-thumb.webp"};
+  image.src = `works/${thumbnails[work.image] || work.image}`;
+  image.decoding = 'async';
+  if (i === 0) image.loading = 'eager';
   image.alt = work.alt;
-  image.loading = 'lazy';
-  image.width = work.width || (work.image === 'red-hairpin.png' ? 1122 : work.image === 'blue-stream.png' ? 1023 : 1086);
-  image.height = work.height || (work.image === 'red-hairpin.png' ? 1402 : work.image === 'blue-stream.png' ? 1537 : 1448);
+  image.loading = i === 0 ? 'eager' : 'lazy';
+  image.width = work.width || (work.image === 'woven-from-wings.png' ? 941 : work.image === 'red-hairpin.png' ? 1122 : work.image === 'blue-stream.png' ? 1023 : 1086);
+  image.height = work.height || (work.image === 'woven-from-wings.png' ? 1672 : work.image === 'red-hairpin.png' ? 1402 : work.image === 'blue-stream.png' ? 1537 : 1448);
   const opener = document.createElement('button');
   opener.className = 'work-image-button';
   opener.type = 'button';
